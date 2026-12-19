@@ -70,7 +70,7 @@ class MainActivity : Activity() {
 
         addressInput = EditText(this).apply {
             hint = "ที่อยู่ Ethereum ของ Hito (0x… )"
-            singleLine = true
+            setSingleLine(true)
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
             setTextColor(0xFF15151A.toInt())
             setHintTextColor(0xFF73737D.toInt())
