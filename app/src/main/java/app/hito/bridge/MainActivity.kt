@@ -163,8 +163,9 @@ class MainActivity : Activity() {
     private fun updateForegroundDispatch() {
         if (!activityResumed || !awaitingTag) return
         val adapter = nfcAdapter ?: return
+        val dispatchPendingIntent = pendingIntent ?: return
         try {
-            adapter.enableForegroundDispatch(this, pendingIntent, null, null)
+            adapter.enableForegroundDispatch(this, dispatchPendingIntent, null, null)
         } catch (error: IllegalStateException) {
             nfcStatus.text = "เปิด NFC foreground dispatch ไม่สำเร็จ: ${error.localizedMessage}"
         }
